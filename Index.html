@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đại Thành | Giao Dịch Trung Gian An Toàn & Minh Bạch</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f0f4ff 0%, #f8fafc 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ===== MAIN SECTION ===== */
+    .trust-section {
+      padding: 60px 20px 80px;
+    }
+
+    .trust-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER BADGE ===== */
+    .header-card {
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+      border-radius: 24px;
+      padding: 40px 25px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 20px 60px rgba(26, 86, 219, 0.35);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      top: -80px;
+      right: -40px;
+    }
+
+    .trust-badge {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .header-card h2 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 5px;
+    }
+
+    .header-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-bottom: 15px;
+    }
+
+    .trust-desc {
+      font-size: 15px;
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ===== FEATURE ROW ===== */
+    .features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: -10px 0 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-item {
+      background: white;
+      padding: 18px 12px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-item span {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feature-item p {
+      font-size: 13px;
+      color: #475467;
+      font-weight: 500;
+    }
+
+    /* ===== FEE BOX ===== */
+    .fee-box {
+      background: white;
+      border-radius: 24px;
+      padding: 35px 25px;
+      box-shadow: 0 10px 40px rgba(26, 86, 219, 0.12);
+      text-align: center;
+      margin-bottom: 25px;
+      border: 1px solid #e0edff;
+    }
+
+    .fee-box h3 {
+      font-size: 20px;
+      color: #101828;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .fee-number-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .fee-number {
+      font-size: 64px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .fee-percent-label {
+      font-size: 24px;
+      color: #1a56db;
+      font-weight: 700;
+    }
+
+    .fee-desc {
+      color: #475467;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .fee-example {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-radius: 14px;
+      padding: 18px;
+      color: #1e40af;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ===== PROCESS ===== */
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #101828;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .process {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .process-item {
+      background: white;
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+      border-left: 4px solid #1a56db;
+      transition: all 0.3s ease;
+    }
+
+    .process-item:hover {
+      transform: translateX(6px);
+      box-shadow: 0 6px 30px rgba(26, 86, 219, 0.12);
+    }
+
+    .process-num {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .process-content strong {
+      font-size: 16px;
+      color: #101828;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .process-content p {
+      font-size: 14px;
+      color: #667085;
+    }
+
+    /* ===== CONTACT BOX ===== */
+    .contact-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 24px;
+      padding: 35px 25px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 15px 50px rgba(15, 23, 42, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .contact-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .contact-box p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .phone-number {
+      font-size: 36px;
+      font-weight: 900;
+      color: #38bdf8;
+      margin: 10px 0 25px;
+      letter-spacing: 1px;
+    }
+
+    .call-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a56db 0%, #1d4ed8 100%);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(26, 86, 219, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .call-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(26, 86, 219, 0.5);
+    }
+
+    /* ===== WARNING ===== */
+    .warning {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 16px;
+      padding: 20px;
+      color: #92400e;
+      font-size: 14px;
+      line-height: 1.7;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .warning-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .trust-section {
+        padding: 40px 15px 60px;
+      }
+
+      .header-card {
+        padding: 30px 20px;
+      }
+
+      .header-card h2 {
+        font-size: 32px;
+      }
+
+      .features-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .fee-number {
+        font-size: 52px;
+      }
+
+      .phone-number {
+        font-size: 28px;
+      }
+
+      .process-item {
+        padding: 18px 15px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .features-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="trust-section">
+  <div class="trust-container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header-card">
+      <div class="trust-badge">🛡️</div>
+      <h2>ĐẠI THÀNH</h2>
+      <h3>Giao dịch trung gian minh bạch & an toàn</h3>
+      <p class="trust-desc">
+        Kết nối người mua & người bán một cách an toàn. Mọi giao dịch đều được xác nhận, bảo vệ hai bên.
+      </p>
+    </div>
+
+    <!-- ===== ƯU ĐIỂM ===== -->
+    <div class="features-row">
+      <div class="feature-item">
+        <span>🔒</span>
+        <p>An toàn tuyệt đối</p>
+      </div>
+      <div class="feature-item">
+        <span>⚡</span>
+        <p>Xử lý nhanh chóng</p>
+      </div>
+      <div class="feature-item">
+        <span>✅</span>
+        <p>Minh bạch rõ ràng</p>
+      </div>
+    </div>
+
+    <!-- ===== PHÍ TRUNG GIAN ===== -->
+    <div class="fee-box">
+      <h3>💰 Phí trung gian</h3>
+      <div class="fee-number-wrap">
+        <div class="fee-number">5%</div>
+      </div>
+      <p class="fee-desc">Trên tổng giá trị giao dịch — Thỏa thuận rõ trước khi thực hiện</p>
+      <div class="fee-example">
+        💡 Ví dụ: Giao dịch <strong>1.000.000đ</strong><br>
+        → Phí 5% = <strong>50.000đ</strong>
+      </div>
+    </div>
+
+    <!-- ===== QUY TRÌNH ===== -->
+    <h3 class="section-title">📋 Quy trình giao dịch</h3>
+    <div class="process">
+      <div class="process-item">
+        <div class="process-num">1</div>
+        <div class="process-content">
+          <strong>Liên hệ Đại Thành</strong>
+          <p>Trao đổi thông tin, sản phẩm, giá cả & điều kiện giao dịch.</p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">2</div>
+        <div class="process-content">
+          <strong>Thống nhất điều kiện & phí</strong>
+          <p>Xác nhận rõ ràng mức phí 5% và các điều khoản trước khi tiến hành.</p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">3</div>
+        <div class="process-content">
+          <strong>Xác nhận giao dịch</strong>
+          <p>Kiểm tra thông tin hai bên, tiến hành thanh toán và giao nhận.</p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">4</div>
+        <div class="process-content">
+          <strong>Hoàn tất & bảo hành</strong>
+          <p>Đóng giao dịch, hỗ trợ sau bán hàng nếu có vấn đề phát sinh.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LIÊN HỆ ===== -->
+    <div class="contact-box">
+      <h3>📞 Liên hệ giao dịch ngay</h3>
+      <p>⚠️ Không chuyển tiền cho bất kỳ ai khi chưa được Đại Thành xác nhận chính thức!</p>
+      <div class="phone-number">0376 092 812</div>
+      <a href="tel:0376092812" class="call-button">
+        📞 Gọi ngay Đại Thành
+      </a>
+    </div>
+
+    <!-- ===== CẢNH BÁO ===== -->
+    <div class="warning">
+      <span class="warning-icon">⚠️</span>
+      <div>
+        <strong>Lưu ý quan trọng:</strong> Phí và điều kiện giao dịch phải được xác nhận trước khi thực hiện. Website này không tự xác nhận thanh toán — chỉ giao dịch khi đã trao đổi và xác nhận trực tiếp với Đại Thành.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
